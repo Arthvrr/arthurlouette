@@ -23,10 +23,28 @@
     <meta property="twitter:description" content="Portfolio of Arthur Louette. Discover my macOS applications, FinTech tools, and Artificial Intelligence projects.">
     <meta property="twitter:image" content="https://arthurlouette.be/preview.webp">
     
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Schibsted Grotesk"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    },
+                    colors: {
+                        // Palette neutre (zinc) à la place du slate par défaut de Tailwind
+                        slate: { 50: '#fafafa', 100: '#f4f4f5', 200: '#e4e4e7', 300: '#d4d4d8', 400: '#a1a1aa', 500: '#71717a', 600: '#52525b', 700: '#3f3f46', 800: '#27272a', 900: '#18181b', 950: '#0c0c0e' },
+                        // Un seul accent : bleu cobalt (blue et indigo partagent la même teinte)
+                        blue:   { 50: '#eef3ff', 100: '#dce6ff', 200: '#b9ccff', 300: '#8eabff', 400: '#6b8cff', 500: '#4466f2', 600: '#2c4bdc', 700: '#2239b5', 800: '#1f3290', 900: '#1e2d70', 950: '#141c45' },
+                        indigo: { 50: '#eef3ff', 100: '#dce6ff', 200: '#b9ccff', 300: '#8eabff', 400: '#6b8cff', 500: '#4466f2', 600: '#2c4bdc', 700: '#2239b5', 800: '#1f3290', 900: '#1e2d70', 950: '#141c45' },
+                    },
+                },
+            },
         }
     </script>
     
@@ -42,6 +60,20 @@
     </script>
 
     <style>
+        /* --- Couche de design : typo, rayons, ombres --- */
+        h1, h2, h3, h4 { letter-spacing: -0.025em; }
+        ::selection { background: #2c4bdc; color: #fff; }
+        html .rounded-3xl { border-radius: 1.25rem; }
+        html .shadow-sm { box-shadow: none; }
+        html .hover\:shadow-md:hover { box-shadow: none; }
+        html .scroller-inner { animation-duration: 45s; }
+        html .scroller-mask:hover .scroller-inner { animation-play-state: paused; }
+        @media (prefers-reduced-motion: reduce) { html .scroller-inner { animation: none; } }
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+        }
         .reveal {
             opacity: 0;
             transform: translateY(30px);
@@ -84,7 +116,7 @@
     <!-- RESPONSIVE NAVBAR -->
     <nav class="fixed w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm z-50 transition-colors duration-300 border-b border-slate-200 dark:border-slate-800">
         <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-            <span class="font-bold text-xl tracking-tight text-blue-600 dark:text-blue-400">AL.</span>
+            <a href="#about" class="font-mono font-semibold text-lg tracking-tight text-slate-900 dark:text-white">AL<span class="text-blue-600 dark:text-blue-400 animate-pulse">_</span></a>
             
             <div class="flex items-center gap-3 md:gap-5 text-sm font-medium">
                 <!-- Desktop Links -->
@@ -135,29 +167,28 @@
         <div class="max-w-7xl mx-auto px-4 w-full flex flex-col lg:flex-row items-center gap-12 lg:gap-16 reveal">
             
             <div class="w-full lg:w-4/12 flex justify-center lg:justify-start relative lg:pl-4">
-                <div class="absolute inset-0 bg-gradient-to-tr from-blue-600 to-indigo-600 rounded-3xl blur-3xl opacity-20 dark:opacity-30 animate-pulse w-64 h-80 md:w-80 md:h-[28rem] m-auto lg:m-0"></div>
-                <img src="Photo de Profil.webp" alt="Arthur Louette" class="relative z-10 w-64 h-80 md:w-80 md:h-[28rem] rounded-3xl object-cover shadow-2xl border-8 border-white dark:border-slate-800">
+                <img src="Photo de Profil.webp" alt="Arthur Louette" class="relative z-10 w-44 h-56 sm:w-64 sm:h-80 md:w-80 md:h-[28rem] rounded-2xl object-cover ring-1 ring-slate-200 dark:ring-slate-700">
             </div>
 
-            <div class="w-full lg:w-8/12 text-center lg:text-left bg-white/50 dark:bg-slate-800/50 backdrop-blur-sm p-8 md:p-12 rounded-3xl border border-slate-100 dark:border-slate-700 shadow-sm">
+            <div class="w-full lg:w-8/12 text-center lg:text-left">
                 
-                <div class="mb-4 inline-block px-3 py-1 bg-blue-50 dark:bg-blue-900/30 border border-blue-100 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-sm font-semibold rounded-full">
+                <div class="mb-4 inline-block px-3 py-1 bg-blue-50 dark:bg-blue-900/30 border border-blue-100 dark:border-blue-800 text-blue-700 dark:text-blue-300 font-mono text-xs font-medium rounded-full">
                     <i class="fa-solid fa-bullseye mr-1"></i> Graduating in June 2027
                 </div>
 
-                <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-4 text-slate-800 dark:text-white">
-                    Arthur <br class="hidden lg:block"/><span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400">Louette</span>
+                <h1 class="text-5xl md:text-7xl font-bold tracking-tighter mb-4 text-slate-800 dark:text-white">
+                    Arthur <br class="hidden lg:block"/><span class="text-blue-600 dark:text-blue-400">Louette</span>
                 </h1>
                 
                 <h2 class="text-2xl md:text-3xl text-slate-700 dark:text-slate-200 font-bold mb-6">AI & Software Engineer</h2>
                 
                 <p class="text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                    <span class="font-semibold text-slate-800 dark:text-slate-200">Building AI-powered software, macOS apps, and fintech tools.</span><br/>
-                    I design robust, reliable, and secure software solutions combining artificial intelligence and finance to address the challenges of tomorrow's infrastructures.
+                    <span class="font-semibold text-slate-800 dark:text-slate-200">Master's student in Artificial Intelligence at UCLouvain, on Erasmus in Padua.</span><br/>
+                    I build software that puts AI to work for finance: native macOS apps, LLM agents and fintech tools, several of them live and in use.
                 </p>
                 
                 <div class="flex flex-wrap justify-center lg:justify-start gap-4">
-                    <a href="CV.pdf" download class="bg-blue-600 text-white px-5 py-2.5 rounded-lg font-medium shadow-lg shadow-blue-500/30 hover:bg-blue-700 transition flex items-center gap-2 whitespace-nowrap text-sm md:text-base">
+                    <a href="CV.pdf" download class="bg-blue-600 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-blue-700 transition flex items-center gap-2 whitespace-nowrap text-sm md:text-base">
                         <i class="fa-solid fa-file-arrow-down text-lg"></i> Download Resume
                     </a>
                     <a href="https://github.com/Arthvrr" target="_blank" class="bg-slate-900 dark:bg-slate-700 text-white px-5 py-2.5 rounded-lg font-medium shadow-lg hover:bg-slate-800 dark:hover:bg-slate-600 transition flex items-center gap-2 whitespace-nowrap text-sm md:text-base">
@@ -178,8 +209,9 @@
     <section id="looking-for" class="py-20 bg-white dark:bg-slate-900 transition-colors duration-300 border-t border-slate-100 dark:border-slate-800 scroll-mt-16">
         <div class="max-w-6xl mx-auto px-4 reveal">
             <div class="text-center mb-12">
-                <span class="inline-flex items-center gap-2 px-3 py-1 mb-4 bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-100 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-sm font-semibold rounded-full"><i class="fa-solid fa-calendar-check"></i> Available from September 2027</span>
-                <h2 class="text-3xl font-bold text-slate-800 dark:text-white mb-4">What I'm looking for</h2>
+                <span class="inline-flex items-center gap-2 px-3 py-1 mb-4 bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-100 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 font-mono text-xs font-medium rounded-full"><i class="fa-solid fa-calendar-check"></i> Available from September 2027</span>
+                <p class="font-mono text-xs tracking-widest text-blue-600 dark:text-blue-400 mb-3 text-center ">~/goals</p>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-slate-800 dark:text-white mb-4">What I'm looking for</h2>
                 <p class="text-lg text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed">After graduating in June 2027, I want to join a team in <strong class="text-slate-800 dark:text-slate-200">FinTech</strong> or <strong class="text-slate-800 dark:text-slate-200">AI Engineering</strong>, as a first full-time role or through a Graduate Program.</p>
             </div>
 
@@ -234,7 +266,7 @@
             </div>
 
             <div class="flex flex-wrap justify-center gap-4 mt-10">
-                <a href="mailto:arthurlouette12@gmail.com?subject=Opportunity%20-%20Arthur%20Louette" class="bg-blue-600 text-white px-5 py-2.5 rounded-lg font-medium shadow-lg shadow-blue-500/30 hover:bg-blue-700 transition flex items-center gap-2"><i class="fa-solid fa-envelope"></i> Let's talk</a>
+                <a href="mailto:arthurlouette12@gmail.com?subject=Opportunity%20-%20Arthur%20Louette" class="bg-blue-600 text-white px-5 py-2.5 rounded-lg font-medium hover:bg-blue-700 transition flex items-center gap-2"><i class="fa-solid fa-envelope"></i> Let's talk</a>
                 <a href="CV.pdf" download class="bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-600 px-5 py-2.5 rounded-lg font-medium shadow-sm hover:bg-slate-50 dark:hover:bg-slate-700 transition flex items-center gap-2"><i class="fa-solid fa-file-arrow-down"></i> Download CV</a>
             </div>
         </div>
@@ -260,16 +292,16 @@
                 <!-- Bloc Texte dynamique -->
                 <div class="w-full md:w-1/2 relative h-[250px] overflow-hidden">
                     <div id="text-past" class="transition-all duration-700 opacity-100 absolute inset-0 flex flex-col justify-center">
-                        <h3 class="text-2xl font-bold text-slate-800 dark:text-white mb-4">It started with curiosity...</h3>
-                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-justify">
-                            Ever since I was young, I've been fascinated by computers. What started as pure curiosity and playful tinkering quickly turned into a genuine passion for creating things from scratch. I always knew I wanted to understand how machines work and build my own digital tools.
+                        <h3 class="text-2xl font-bold text-slate-800 dark:text-white mb-4">It all started in front of this screen.</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                            First to understand how a machine works, then to make it do what I wanted. Tinkering became a habit, and then the urge to build my own tools instead of settling for the ones that already existed.
                         </p>
                     </div>
                     
                     <div id="text-present" class="transition-all duration-700 opacity-0 transform translate-y-4 absolute inset-0 flex flex-col justify-center pointer-events-none">
-                        <h3 class="text-2xl font-bold text-slate-800 dark:text-white mb-4">...and evolved into Engineering.</h3>
-                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-justify">
-                            Today, my setup has changed, but the drive remains the same. I focus on building robust, scalable software architectures. By leveraging Artificial Intelligence, Machine Learning, and modern software development, I aim to solve real-world problems and contribute to the technological innovations of tomorrow.
+                        <h3 class="text-2xl font-bold text-slate-800 dark:text-white mb-4">Today, it's what I do.</h3>
+                        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+                            I code almost every day: 900+ GitHub contributions over the last year, eight personal projects with several in production, and a Master's thesis on LLM reliability with BNP Paribas Fortis. The motivation hasn't changed: building tools that are actually useful.
                         </p>
                     </div>
                 </div>
@@ -280,21 +312,31 @@
     <!-- PERSONAL STATS BANNER -->
     <div class="py-8 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-800 overflow-hidden">
         <div class="max-w-6xl mx-auto px-4 scroller-mask">
-            <div class="scroller-inner gap-16 items-center text-slate-400 dark:text-slate-500 text-xl font-bold tracking-wider uppercase">
-                <span class="flex items-center gap-2"><i class="fa-solid fa-code-commit"></i> 56+ Repositories</span>
-                <span class="flex items-center gap-2"><i class="fa-solid fa-laptop-code"></i> Coding since 2020</span>
-                <span class="flex items-center gap-2"><i class="fa-solid fa-users"></i> 100+ Students Mentored</span>
-                <span class="flex items-center gap-2"><i class="fa-solid fa-tent"></i> 6 Years Scout Leader</span>
-                <span class="flex items-center gap-2"><i class="fa-brands fa-apple"></i> macOS Developer</span>
-                <span class="flex items-center gap-2"><i class="fa-solid fa-brain"></i> AI Specialization</span>
-                
+            <div class="scroller-inner items-center text-slate-500 dark:text-slate-400 font-mono text-sm tracking-wide">
+                <span class="flex items-center gap-2 pr-12 shrink-0"><i class="fa-solid fa-code-commit"></i> 64+ Repositories</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0"><i class="fa-solid fa-laptop-code"></i> Coding since 2020</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0"><i class="fa-solid fa-chart-line"></i> 900+ GitHub contributions / year</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0"><i class="fa-solid fa-users"></i> 100+ Students Mentored</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0"><i class="fa-solid fa-certificate"></i> 2 Certifications</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0"><i class="fa-solid fa-building-columns"></i> Thesis at BNP Paribas Fortis</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0"><i class="fa-solid fa-plane"></i> Erasmus in Padua</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0"><i class="fa-brands fa-apple"></i> macOS Developer</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0"><i class="fa-solid fa-brain"></i> AI Specialization</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0"><i class="fa-solid fa-language"></i> FR · EN · NL</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0"><i class="fa-solid fa-tent"></i> 6 Years Scout Leader</span>
+
                 <!-- Duplicated for infinite scroll animation -->
-                <span class="flex items-center gap-2"><i class="fa-solid fa-code-commit"></i> 56+ Repositories</span>
-                <span class="flex items-center gap-2"><i class="fa-solid fa-laptop-code"></i> Coding since 2020</span>
-                <span class="flex items-center gap-2"><i class="fa-solid fa-users"></i> 100+ Students Mentored</span>
-                <span class="flex items-center gap-2"><i class="fa-solid fa-tent"></i> 6 Years Scout Leader</span>
-                <span class="flex items-center gap-2"><i class="fa-brands fa-apple"></i> macOS Developer</span>
-                <span class="flex items-center gap-2"><i class="fa-solid fa-brain"></i> AI Specialization</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0" aria-hidden="true"><i class="fa-solid fa-code-commit"></i> 64+ Repositories</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0" aria-hidden="true"><i class="fa-solid fa-laptop-code"></i> Coding since 2020</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0" aria-hidden="true"><i class="fa-solid fa-chart-line"></i> 900+ GitHub contributions / year</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0" aria-hidden="true"><i class="fa-solid fa-users"></i> 100+ Students Mentored</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0" aria-hidden="true"><i class="fa-solid fa-certificate"></i> 2 Certifications</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0" aria-hidden="true"><i class="fa-solid fa-building-columns"></i> Thesis at BNP Paribas Fortis</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0" aria-hidden="true"><i class="fa-solid fa-plane"></i> Erasmus in Padua</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0" aria-hidden="true"><i class="fa-brands fa-apple"></i> macOS Developer</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0" aria-hidden="true"><i class="fa-solid fa-brain"></i> AI Specialization</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0" aria-hidden="true"><i class="fa-solid fa-language"></i> FR · EN · NL</span>
+                <span class="flex items-center gap-2 pr-12 shrink-0" aria-hidden="true"><i class="fa-solid fa-tent"></i> 6 Years Scout Leader</span>
             </div>
         </div>
     </div>
@@ -335,34 +377,34 @@
                     <div>
                         <h4 class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Programming</h4>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold">Python</span>
-                            <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold">Swift</span>
-                            <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold">C++ / C</span>
-                            <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold">Java</span>
-                            <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold">JavaScript</span>
-                            <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold">SQL</span>
-                            <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold">Bash</span>
+                            <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-md font-mono text-[11px] font-medium">Python</span>
+                            <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-md font-mono text-[11px] font-medium">Swift</span>
+                            <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-md font-mono text-[11px] font-medium">C++ / C</span>
+                            <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-md font-mono text-[11px] font-medium">Java</span>
+                            <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-md font-mono text-[11px] font-medium">JavaScript</span>
+                            <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-md font-mono text-[11px] font-medium">SQL</span>
+                            <span class="px-2.5 py-1 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-md font-mono text-[11px] font-medium">Bash</span>
                         </div>
                     </div>
                     <div>
                         <h4 class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">AI & Data</h4>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-2.5 py-1 bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 rounded-lg text-xs font-semibold border border-purple-100 dark:border-purple-800/50">Machine Learning</span>
-                            <span class="px-2.5 py-1 bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 rounded-lg text-xs font-semibold border border-purple-100 dark:border-purple-800/50">LLMs & RAG</span>
-                            <span class="px-2.5 py-1 bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 rounded-lg text-xs font-semibold border border-purple-100 dark:border-purple-800/50">LangChain</span>
-                            <span class="px-2.5 py-1 bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 rounded-lg text-xs font-semibold border border-purple-100 dark:border-purple-800/50">ChromaDB</span>
+                            <span class="px-2.5 py-1 bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 rounded-md font-mono text-[11px] font-medium border border-purple-100 dark:border-purple-800/50">Machine Learning</span>
+                            <span class="px-2.5 py-1 bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 rounded-md font-mono text-[11px] font-medium border border-purple-100 dark:border-purple-800/50">LLMs & RAG</span>
+                            <span class="px-2.5 py-1 bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 rounded-md font-mono text-[11px] font-medium border border-purple-100 dark:border-purple-800/50">LangChain</span>
+                            <span class="px-2.5 py-1 bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 rounded-md font-mono text-[11px] font-medium border border-purple-100 dark:border-purple-800/50">ChromaDB</span>
                         </div>
                     </div>
                     <div>
                         <h4 class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Infra & Tools</h4>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-2.5 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg text-xs font-semibold border border-blue-100 dark:border-blue-800/50">Git</span>
-                            <span class="px-2.5 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg text-xs font-semibold border border-blue-100 dark:border-blue-800/50">Docker</span>
-                            <span class="px-2.5 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg text-xs font-semibold border border-blue-100 dark:border-blue-800/50">FastAPI</span>
-                            <span class="px-2.5 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg text-xs font-semibold border border-blue-100 dark:border-blue-800/50">Supabase</span>
-                            <span class="px-2.5 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg text-xs font-semibold border border-blue-100 dark:border-blue-800/50">Firebase</span>
-                            <span class="px-2.5 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg text-xs font-semibold border border-blue-100 dark:border-blue-800/50">SwiftUI / AppKit</span>
-                            <span class="px-2.5 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg text-xs font-semibold border border-blue-100 dark:border-blue-800/50">LLVM / Make</span>
+                            <span class="px-2.5 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-md font-mono text-[11px] font-medium border border-blue-100 dark:border-blue-800/50">Git</span>
+                            <span class="px-2.5 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-md font-mono text-[11px] font-medium border border-blue-100 dark:border-blue-800/50">Docker</span>
+                            <span class="px-2.5 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-md font-mono text-[11px] font-medium border border-blue-100 dark:border-blue-800/50">FastAPI</span>
+                            <span class="px-2.5 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-md font-mono text-[11px] font-medium border border-blue-100 dark:border-blue-800/50">Supabase</span>
+                            <span class="px-2.5 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-md font-mono text-[11px] font-medium border border-blue-100 dark:border-blue-800/50">Firebase</span>
+                            <span class="px-2.5 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-md font-mono text-[11px] font-medium border border-blue-100 dark:border-blue-800/50">SwiftUI / AppKit</span>
+                            <span class="px-2.5 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-md font-mono text-[11px] font-medium border border-blue-100 dark:border-blue-800/50">LLVM / Make</span>
                         </div>
                     </div>
                 </div>
@@ -374,7 +416,7 @@
                     <div class="w-10 h-10 rounded-full bg-red-100 dark:bg-red-900/50 flex items-center justify-center text-red-600 dark:text-red-400 shrink-0"><i class="fa-solid fa-heart"></i></div>
                     Interests & Hobbies
                 </h3>
-                <p class="text-slate-600 dark:text-slate-400 mb-6 text-sm">Passions and activities that shape my profile:</p>
+                <p class="text-slate-600 dark:text-slate-400 mb-6 text-sm">What keeps me busy when I'm not coding:</p>
                 <div class="flex flex-col gap-3">
                     <span class="px-4 py-2.5 bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-medium flex items-center gap-3 cursor-default">
                         <i class="fa-solid fa-campground text-orange-500 text-lg w-5 text-center"></i> Scouting
@@ -397,18 +439,19 @@
     <!-- PROJECTS SECTION -->
     <section id="projects" class="py-24 bg-white dark:bg-slate-900 transition-colors duration-300 border-t border-slate-100 dark:border-slate-800 overflow-hidden">
         <div class="max-w-6xl mx-auto px-4">
-            <h2 class="text-3xl font-bold mb-16 text-center text-slate-800 dark:text-white reveal">Personal Projects</h2>
+            <p class="font-mono text-xs tracking-widest text-blue-600 dark:text-blue-400 mb-3 text-center reveal">~/projects</p>
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-16 text-center text-slate-800 dark:text-white reveal">Personal Projects</h2>
             
             <div class="space-y-24">
 
                 <!-- Sentinel -->
                 <div id="project-sentinel" class="scroll-mt-24 flex flex-col md:flex-row-reverse items-center gap-12 reveal">
                     <div class="w-full md:w-1/2 relative rounded-2xl overflow-hidden shadow-xl aspect-video slider-container bg-slate-200 dark:bg-slate-800 group cursor-zoom-in" data-project="Sentinel">
-                        <img src="" alt="Sentinel 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100 slider-img" data-index="1">
-                        <img src="" alt="Sentinel 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="2">
-                        <img src="" alt="Sentinel 3" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="3">
-                        <img src="" alt="Sentinel 4" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="4">
-                        <img src="" alt="Sentinel 5" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="5">
+                        <img src="" loading="lazy" alt="Sentinel 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100 slider-img" data-index="1">
+                        <img src="" loading="lazy" alt="Sentinel 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="2">
+                        <img src="" loading="lazy" alt="Sentinel 3" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="3">
+                        <img src="" loading="lazy" alt="Sentinel 4" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="4">
+                        <img src="" loading="lazy" alt="Sentinel 5" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="5">
                         <div class="absolute inset-0 flex items-center justify-between p-3 opacity-0 group-hover:opacity-100 transition-opacity z-20">
                             <button class="prev-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-left"></i></button>
                             <button class="next-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-right"></i></button>
@@ -422,14 +465,14 @@
                             <a href="https://github.com/Arthvrr/Sentinel" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-white transition"><i class="fa-brands fa-github text-xl"></i></a>
                         </div>
 
-                        <div class="flex items-center flex-wrap gap-3 mb-5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <div class="flex items-center flex-wrap gap-3 mb-5 font-mono text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                             <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar"></i> Nov 2026 - Present</span>
                             <span class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
                             <span class="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-user-astronaut"></i> Solo Project</span>
                         </div>
 
                         <p class="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
-                            Autonomous AI agent that analyzes and secures every commit and Pull Request by examining the architecture, diffs, and all modified files.
+                            An AI code reviewer that runs in GitHub Actions: on every commit or pull request, it reads the diff and the changed files, then flags vulnerabilities, bugs and improvements before the merge.
                         </p>
                         <ul class="space-y-2.5 mb-6 text-sm text-slate-600 dark:text-slate-400">
                             <li class="flex items-start gap-2.5">
@@ -458,89 +501,21 @@
                         </div>
 
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-slate-100 dark:bg-slate-700/50 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-code-merge"></i> CI/CD Pipeline</span>
-                            <span class="px-3 py-1 bg-slate-100 dark:bg-slate-700/50 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-brands fa-github"></i> GitHub Actions</span>
-                            <span class="px-3 py-1 bg-slate-100 dark:bg-slate-700/50 text-slate-700 dark:text-slate-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-robot"></i> LLM Agents</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- BlueChip -->
-                <div id="project-bluechip" class="scroll-mt-24 flex flex-col md:flex-row items-center gap-12 reveal">
-                    <div class="w-full md:w-1/2 relative rounded-2xl overflow-hidden shadow-xl aspect-video slider-container bg-slate-200 dark:bg-slate-800 group cursor-zoom-in" data-project="BlueChip">
-                        <img src="" alt="BlueChip 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100 slider-img" data-index="1">
-                        <img src="" alt="BlueChip 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="2">
-                        <img src="" alt="BlueChip 3" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="3">
-                        <img src="" alt="BlueChip 4" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="4">
-                        <img src="" alt="BlueChip 5" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="5">
-                        <img src="" alt="BlueChip 6" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="6">
-                        <img src="" alt="BlueChip 7" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="7">
-                        <img src="" alt="BlueChip 8" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="8">
-                        <img src="" alt="BlueChip 9" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="9">
-                        <img src="" alt="BlueChip 10" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="10">
-                        <div class="absolute inset-0 flex items-center justify-between p-3 opacity-0 group-hover:opacity-100 transition-opacity z-20">
-                            <button class="prev-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-left"></i></button>
-                            <button class="next-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-right"></i></button>
-                        </div>
-                    </div>
-                    <div class="w-full md:w-1/2 flex flex-col justify-center">
-                        <div class="flex items-center flex-wrap gap-3 mb-2">
-                            <img src="projects-logo/bluechip.webp" alt="BlueChip Logo" class="w-10 h-10 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 bg-white">
-                            <h3 class="text-3xl font-bold text-slate-800 dark:text-white">BlueChip</h3>
-                            <a href="https://arthvrr.github.io/BlueChip/" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 transition ml-2"><i class="fa-solid fa-arrow-up-right-from-square text-xl"></i></a>
-                            <a href="https://github.com/Arthvrr/BlueChip" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-white transition"><i class="fa-brands fa-github text-xl"></i></a>
-                        </div>
-                        
-                        <div class="flex items-center flex-wrap gap-3 mb-5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                            <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar"></i> Jan 2026 - Present</span>
-                            <span class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
-                            <span class="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-user-astronaut"></i> Solo Project</span>
-                        </div>
-
-                        <p class="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
-                            A comprehensive native macOS application built to analyze and manage stock portfolios across 14 analytical modules.
-                        </p>
-                        <ul class="space-y-2.5 mb-6 text-sm text-slate-600 dark:text-slate-400">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
-                                <span><strong>BlueChip AI Copilot:</strong> Gemini AI integration analyzes portfolio data to provide intelligent management assistance.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
-                                <span><strong>Local Storage:</strong> Secure, offline-first portfolio tracking utilizing <span class="text-slate-800 dark:text-slate-200 font-semibold">SwiftData</span>.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
-                                <span><strong>Live Integration:</strong> Real-time market data synchronization via the <span class="text-slate-800 dark:text-slate-200 font-semibold">Yahoo Finance API</span>.</span>
-                            </li>
-                        </ul>
-
-                        <div class="mb-6 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-100 dark:border-slate-700/50">
-                            <div class="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
-                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-rocket text-slate-400"></i> Project Status (V1.0)</span>
-                                <span class="text-indigo-600 dark:text-indigo-400">100%</span>
-                            </div>
-                            <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
-                                <div class="bg-gradient-to-r from-blue-500 to-indigo-500 h-1.5 rounded-full" style="width: 100%"></div>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-brands fa-swift"></i> Swift & SwiftUI</span>
-                            <span class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-database"></i> SwiftData</span>
-                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-server"></i> REST API</span>
+                            <span class="px-3 py-1 bg-slate-100 dark:bg-slate-700/50 text-slate-700 dark:text-slate-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-code-merge"></i> CI/CD Pipeline</span>
+                            <span class="px-3 py-1 bg-slate-100 dark:bg-slate-700/50 text-slate-700 dark:text-slate-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-brands fa-github"></i> GitHub Actions</span>
+                            <span class="px-3 py-1 bg-slate-100 dark:bg-slate-700/50 text-slate-700 dark:text-slate-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-robot"></i> LLM Agents</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- MyRAG -->
-                <div id="project-myrag" class="scroll-mt-24 flex flex-col md:flex-row-reverse items-center gap-12 reveal">
+                <div id="project-myrag" class="scroll-mt-24 flex flex-col md:flex-row items-center gap-12 reveal">
                     <div class="w-full md:w-1/2 relative rounded-2xl overflow-hidden shadow-xl aspect-video slider-container bg-slate-200 dark:bg-slate-800 group cursor-zoom-in" data-project="MyRAG">
-                        <img src="" alt="MyRAG 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100 slider-img" data-index="1">
-                        <img src="" alt="MyRAG 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="2">
-                        <img src="" alt="MyRAG 3" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="3">
-                        <img src="" alt="MyRAG 4" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="4">
-                        <img src="" alt="MyRAG 5" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="5">
+                        <img src="" loading="lazy" alt="MyRAG 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100 slider-img" data-index="1">
+                        <img src="" loading="lazy" alt="MyRAG 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="2">
+                        <img src="" loading="lazy" alt="MyRAG 3" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="3">
+                        <img src="" loading="lazy" alt="MyRAG 4" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="4">
+                        <img src="" loading="lazy" alt="MyRAG 5" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="5">
                         <div class="absolute inset-0 flex items-center justify-between p-3 opacity-0 group-hover:opacity-100 transition-opacity z-20">
                             <button class="prev-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-left"></i></button>
                             <button class="next-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-right"></i></button>
@@ -553,14 +528,14 @@
                             <a href="https://github.com/Arthvrr/MyRAG" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-white transition ml-2"><i class="fa-brands fa-github text-xl"></i></a>
                         </div>
 
-                        <div class="flex items-center flex-wrap gap-3 mb-5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <div class="flex items-center flex-wrap gap-3 mb-5 font-mono text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                             <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar"></i> Mar 2026 - Present</span>
                             <span class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
                             <span class="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-user-astronaut"></i> Solo Project</span>
                         </div>
 
                         <p class="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
-                            Development of a local AI conversational assistant based on the Retrieval-Augmented Generation (RAG) architecture for private knowledge base querying.
+                            An assistant that answers questions from your own documents, without any data leaving your machine. 100% local RAG, with answers evaluated objectively using RAGAS.
                         </p>
                         <ul class="space-y-2.5 mb-6 text-sm text-slate-600 dark:text-slate-400">
                             <li class="flex items-start gap-2.5">
@@ -588,22 +563,26 @@
                         </div>
 
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-brands fa-python"></i> Python & LangChain</span>
-                            <span class="px-3 py-1 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-server"></i> FastAPI</span>
-                            <span class="px-3 py-1 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-database"></i> Ollama & ChromaDB</span>
+                            <span class="px-3 py-1 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-brands fa-python"></i> Python & LangChain</span>
+                            <span class="px-3 py-1 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-server"></i> FastAPI</span>
+                            <span class="px-3 py-1 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-database"></i> Ollama & ChromaDB</span>
                         </div>
                     </div>
                 </div>
-                
-                <!-- Azimut -->
-                <div class="flex flex-col md:flex-row items-center gap-12 reveal">
-                    <div class="w-full md:w-1/2 relative rounded-2xl overflow-hidden shadow-xl aspect-video slider-container bg-slate-200 dark:bg-slate-800 group cursor-zoom-in" data-project="Azimut">
-                        <img src="" alt="Azimut 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100 slider-img" data-index="1">
-                        <img src="" alt="Azimut 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="2">
-                        <img src="" alt="Azimut 3" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="3">
-                        <img src="" alt="Azimut 4" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="4">
-                        <img src="" alt="Azimut 5" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="5">
-                        
+
+                <!-- BlueChip -->
+                <div id="project-bluechip" class="scroll-mt-24 flex flex-col md:flex-row-reverse items-center gap-12 reveal">
+                    <div class="w-full md:w-1/2 relative rounded-2xl overflow-hidden shadow-xl aspect-video slider-container bg-slate-200 dark:bg-slate-800 group cursor-zoom-in" data-project="BlueChip">
+                        <img src="" loading="lazy" alt="BlueChip 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100 slider-img" data-index="1">
+                        <img src="" loading="lazy" alt="BlueChip 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="2">
+                        <img src="" loading="lazy" alt="BlueChip 3" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="3">
+                        <img src="" loading="lazy" alt="BlueChip 4" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="4">
+                        <img src="" loading="lazy" alt="BlueChip 5" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="5">
+                        <img src="" loading="lazy" alt="BlueChip 6" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="6">
+                        <img src="" loading="lazy" alt="BlueChip 7" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="7">
+                        <img src="" loading="lazy" alt="BlueChip 8" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="8">
+                        <img src="" loading="lazy" alt="BlueChip 9" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="9">
+                        <img src="" loading="lazy" alt="BlueChip 10" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="10">
                         <div class="absolute inset-0 flex items-center justify-between p-3 opacity-0 group-hover:opacity-100 transition-opacity z-20">
                             <button class="prev-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-left"></i></button>
                             <button class="next-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-right"></i></button>
@@ -611,102 +590,39 @@
                     </div>
                     <div class="w-full md:w-1/2 flex flex-col justify-center">
                         <div class="flex items-center flex-wrap gap-3 mb-2">
-                            <img src="projects-logo/azimut.webp" alt="Azimut Logo" class="w-10 h-10 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 bg-white">
-                            <h3 class="text-3xl font-bold text-slate-800 dark:text-white">Azimut</h3>
-                            <a href="https://azimut-app.be" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 transition ml-2"><i class="fa-solid fa-arrow-up-right-from-square text-xl"></i></a>
-                            <a href="https://github.com/Arthvrr/Azimut" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-white transition"><i class="fa-brands fa-github text-xl"></i></a>
+                            <img src="projects-logo/bluechip.webp" alt="BlueChip Logo" class="w-10 h-10 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 bg-white">
+                            <h3 class="text-3xl font-bold text-slate-800 dark:text-white">BlueChip</h3>
+                            <a href="https://arthvrr.github.io/BlueChip/" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 transition ml-2"><i class="fa-solid fa-arrow-up-right-from-square text-xl"></i></a>
+                            <a href="https://github.com/Arthvrr/BlueChip" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-white transition"><i class="fa-brands fa-github text-xl"></i></a>
                         </div>
-
-                        <div class="flex items-center flex-wrap gap-3 mb-5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                            <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar"></i> Jun 2026 - Present</span>
+                        
+                        <div class="flex items-center flex-wrap gap-3 mb-5 font-mono text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar"></i> Jan 2026 - Present</span>
                             <span class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
                             <span class="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-user-astronaut"></i> Solo Project</span>
                         </div>
 
                         <p class="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
-                            A Progressive Web App (SaaS) designed to streamline the administrative management and communication processes for scout units.
+                            A native macOS app to track and analyse a stock portfolio in depth: 14 analysis modules, live market data and an AI copilot.
                         </p>
                         <ul class="space-y-2.5 mb-6 text-sm text-slate-600 dark:text-slate-400">
                             <li class="flex items-start gap-2.5">
                                 <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
-                                <span><strong>Data Security:</strong> Engineered strict data isolation and GDPR compliance for handling sensitive personal information.</span>
+                                <span><strong>BlueChip AI Copilot:</strong> Gemini AI integration analyzes portfolio data to provide intelligent management assistance.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
-                                <span><strong>Access Control:</strong> Implemented a multi-role architecture using <span class="text-slate-800 dark:text-slate-200 font-semibold">Supabase</span> for secure leader access.</span>
+                                <span><strong>Local Storage:</strong> Secure, offline-first portfolio tracking utilizing <span class="text-slate-800 dark:text-slate-200 font-semibold">SwiftData</span>.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
-                                <span><strong>Automation:</strong> Features document centralization with automated purge (Smart Rollover).</span>
+                                <span><strong>Live Integration:</strong> Real-time market data synchronization via the <span class="text-slate-800 dark:text-slate-200 font-semibold">Yahoo Finance API</span>.</span>
                             </li>
                         </ul>
 
                         <div class="mb-6 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-100 dark:border-slate-700/50">
                             <div class="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
                                 <span class="flex items-center gap-1.5"><i class="fa-solid fa-rocket text-slate-400"></i> Project Status (V1.0)</span>
-                                <span class="text-orange-600 dark:text-orange-400">100%</span>
-                            </div>
-                            <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
-                                <div class="bg-gradient-to-r from-orange-500 to-amber-500 h-1.5 rounded-full" style="width: 100%"></div>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-brands fa-python"></i> Python (FastAPI)</span>
-                            <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-database"></i> Supabase</span>
-                            <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-mobile-screen-button"></i> PWA</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Intrinsic -->
-                <div id="project-intrinsic" class="scroll-mt-24 flex flex-col md:flex-row-reverse items-center gap-12 reveal">
-                    <div class="w-full md:w-1/2 relative rounded-2xl overflow-hidden shadow-xl aspect-video slider-container bg-slate-200 dark:bg-slate-800 group cursor-zoom-in" data-project="Intrinsic">
-                        <img src="" alt="Intrinsic App 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100 slider-img" data-index="1">
-                        <img src="" alt="Intrinsic App 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="2">
-                        <img src="" alt="Intrinsic App 3" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="3">
-                        <img src="" alt="Intrinsic App 4" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="4">
-                        <img src="" alt="Intrinsic App 5" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="5">
-                        <div class="absolute inset-0 flex items-center justify-between p-3 opacity-0 group-hover:opacity-100 transition-opacity z-20">
-                            <button class="prev-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-left"></i></button>
-                            <button class="next-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-right"></i></button>
-                        </div>
-                    </div>
-                    <div class="w-full md:w-1/2 flex flex-col justify-center">
-                        <div class="flex items-center flex-wrap gap-3 mb-2">
-                            <img src="projects-logo/intrinsic.webp" alt="Intrinsic Logo" class="w-10 h-10 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 bg-white">
-                            <h3 class="text-3xl font-bold text-slate-800 dark:text-white">Intrinsic</h3>
-                            <a href="https://intrinsic-app.eu" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 transition ml-2"><i class="fa-solid fa-arrow-up-right-from-square text-xl"></i></a>
-                            <a href="https://github.com/Arthvrr/Intrinsic" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-white transition"><i class="fa-brands fa-github text-xl"></i></a>
-                        </div>
-
-                        <div class="flex items-center flex-wrap gap-3 mb-5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                            <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar"></i> Jan 2026 - Oct 2026</span>
-                            <span class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
-                            <span class="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-user-astronaut"></i> Solo Project</span>
-                        </div>
-
-                        <p class="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
-                            A native macOS application that automates complex stock valuation via Discounted Cash Flow (DCF) models and sensitivity heatmaps.
-                        </p>
-                        <ul class="space-y-2.5 mb-6 text-sm text-slate-600 dark:text-slate-400">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
-                                <span><strong>Financial Modeling:</strong> Implemented automated DCF, reverse DCF, and 7x7 sensitivity heatmaps.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
-                                <span><strong>Performance:</strong> Utilized multithreading to handle complex data visualizations seamlessly.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
-                                <span><strong>API Integration:</strong> Integrated <span class="text-slate-800 dark:text-slate-200 font-semibold">Finnhub</span> and <span class="text-slate-800 dark:text-slate-200 font-semibold">Google Gemini BYOK</span> for real-time data and AI summaries.</span>
-                            </li>
-                        </ul>
-
-                        <div class="mb-6 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-100 dark:border-slate-700/50">
-                            <div class="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
-                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-rocket text-slate-400"></i> Project Status (v3.0)</span>
                                 <span class="text-indigo-600 dark:text-indigo-400">100%</span>
                             </div>
                             <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
@@ -715,205 +631,347 @@
                         </div>
 
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-brands fa-swift"></i> SwiftUI & XCode</span>
-                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-server"></i> REST APIs</span>
+                            <span class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-brands fa-swift"></i> Swift & SwiftUI</span>
+                            <span class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-database"></i> SwiftData</span>
+                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-server"></i> REST API</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- Bloc.us -->
-                <div class="flex flex-col md:flex-row items-center gap-12 reveal">
-                    <div class="w-full md:w-1/2 relative rounded-2xl overflow-hidden shadow-xl aspect-video slider-container bg-slate-200 dark:bg-slate-800 group cursor-zoom-in" data-project="Bloc.us">
-                        <img src="" alt="Bloc.us 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100 slider-img" data-index="1">
-                        <img src="" alt="Bloc.us 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="2">
-                        <img src="" alt="Bloc.us 3" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="3">
-                        <img src="" alt="Bloc.us 4" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="4">
-                        <img src="" alt="Bloc.us 5" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="5">
-                        <div class="absolute inset-0 flex items-center justify-between p-3 opacity-0 group-hover:opacity-100 transition-opacity z-20">
-                            <button class="prev-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-left"></i></button>
-                            <button class="next-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-right"></i></button>
-                        </div>
-                    </div>
-                    <div class="w-full md:w-1/2 flex flex-col justify-center">
-                        <div class="flex items-center flex-wrap gap-3 mb-2">
-                            <img src="projects-logo/blocus.webp" alt="Bloc.us Logo" class="w-10 h-10 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 bg-white">
-                            <h3 class="text-3xl font-bold text-slate-800 dark:text-white">Bloc.us</h3>
-                            <a href="https://arthvrr.github.io/Bloc.us/" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 transition ml-2"><i class="fa-solid fa-arrow-up-right-from-square text-xl"></i></a>
-                            <a href="https://github.com/Arthvrr/Bloc.us" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-white transition"><i class="fa-brands fa-github text-xl"></i></a>
-                        </div>
-
-                        <div class="flex items-center flex-wrap gap-3 mb-5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                            <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar"></i> May 2026 - July 2026</span>
-                            <span class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
-                            <span class="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-user-astronaut"></i> Solo Project</span>
-                        </div>
-
-                        <p class="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
-                            A native macOS productivity tool built to help Belgian university students track and organize study sessions during the "blocus" exam preparation period.
-                        </p>
-                        <ul class="space-y-2.5 mb-6 text-sm text-slate-600 dark:text-slate-400">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
-                                <span><strong>Productivity:</strong> Integrates focus timers and seamlessly tracks academic progress throughout the year.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
-                                <span><strong>Native Environment:</strong> Coded in <span class="text-slate-800 dark:text-slate-200 font-semibold">Swift</span> for optimal performance on Apple Silicon.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
-                                <span><strong>User Interface:</strong> Implemented a clean, distraction-free UI using <span class="text-slate-800 dark:text-slate-200 font-semibold">AppKit</span> frameworks.</span>
-                            </li>
-                        </ul>
-
-                        <div class="mb-6 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-100 dark:border-slate-700/50">
-                            <div class="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
-                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-rocket text-slate-400"></i> Project Status (V3.0)</span>
-                                <span class="text-indigo-600 dark:text-indigo-400">100%</span>
-                            </div>
-                            <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
-                                <div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-1.5 rounded-full" style="width: 100%"></div>
+                <!-- More personal projects (accordion) -->
+                <details id="more-projects" class="group reveal scroll-mt-24 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 bg-slate-50 dark:bg-slate-800/40">
+                    <summary class="flex items-center justify-between gap-3 p-5 md:p-8 cursor-pointer rounded-3xl hover:bg-slate-100/70 dark:hover:bg-slate-800 transition">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-layer-group"></i></div>
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-bold text-slate-800 dark:text-white">More personal projects</h3>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Azimut, Intrinsic, Bloc.us, MyTOB.be and StocksPickeur · click to expand</p>
                             </div>
                         </div>
+                        <span class="w-10 h-10 rounded-full bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-slate-500 dark:text-slate-300 shrink-0 transition-transform duration-300 group-open:rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                    </summary>
+                    <div class="px-5 pb-10 pt-6 md:px-8 space-y-24">
+                        <!-- Azimut -->
+                        <div class="flex flex-col md:flex-row-reverse items-center gap-12 reveal">
+                            <div class="w-full md:w-1/2 relative rounded-2xl overflow-hidden shadow-xl aspect-video slider-container bg-slate-200 dark:bg-slate-800 group cursor-zoom-in" data-project="Azimut">
+                                <img src="" loading="lazy" alt="Azimut 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100 slider-img" data-index="1">
+                                <img src="" loading="lazy" alt="Azimut 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="2">
+                                <img src="" loading="lazy" alt="Azimut 3" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="3">
+                                <img src="" loading="lazy" alt="Azimut 4" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="4">
+                                <img src="" loading="lazy" alt="Azimut 5" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="5">
 
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-brands fa-swift"></i> Swift</span>
-                            <span class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-brands fa-apple"></i> macOS Native</span>
-                            <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-desktop"></i> AppKit</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- MyTOB.be -->
-                <div class="flex flex-col md:flex-row-reverse items-center gap-12 reveal">
-                    <div class="w-full md:w-1/2 relative rounded-2xl overflow-hidden shadow-xl aspect-video slider-container bg-slate-200 dark:bg-slate-800 group cursor-zoom-in" data-project="MyTOB">
-                        <img src="" alt="MyTOB 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100 slider-img" data-index="1">
-                        <img src="" alt="MyTOB 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="2">
-                        <img src="" alt="MyTOB 3" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="3">
-                        <img src="" alt="MyTOB 4" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="4">
-                        <img src="" alt="MyTOB 5" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="5">
-                        <div class="absolute inset-0 flex items-center justify-between p-3 opacity-0 group-hover:opacity-100 transition-opacity z-20">
-                            <button class="prev-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-left"></i></button>
-                            <button class="next-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-right"></i></button>
-                        </div>
-                    </div>
-                    <div class="w-full md:w-1/2 flex flex-col justify-center">
-                        <div class="flex items-center flex-wrap gap-3 mb-2">
-                            <img src="projects-logo/mytob.webp" alt="MyTOB Logo" class="w-10 h-10 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 bg-white">
-                            <h3 class="text-3xl font-bold text-slate-800 dark:text-white">MyTOB.be</h3>
-                            <a href="https://mytob.be" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 transition ml-2"><i class="fa-solid fa-arrow-up-right-from-square text-xl"></i></a>
-                            <a href="https://github.com/Arthvrr/mytob.be" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-white transition"><i class="fa-brands fa-github text-xl"></i></a>
-                        </div>
-
-                        <div class="flex items-center flex-wrap gap-3 mb-5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                            <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar"></i> Jan 2026 - Feb 2026</span>
-                            <span class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
-                            <span class="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-user-astronaut"></i> Solo Project</span>
-                        </div>
-
-                        <p class="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
-                            A web platform designed for Belgian stock investors to automate the calculation of the Tax on Stock Exchange Transactions (TOB).
-                        </p>
-                        <ul class="space-y-2.5 mb-6 text-sm text-slate-600 dark:text-slate-400">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
-                                <span><strong>Automation:</strong> Features automatic PDF form generation to streamline complex tax declarations.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
-                                <span><strong>Integration:</strong> Integrated QR code payment systems for seamless user experience.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
-                                <span><strong>Client-Side Processing:</strong> Utilized the <span class="text-slate-800 dark:text-slate-200 font-semibold">jsPDF</span> library to generate documents entirely in the browser for privacy.</span>
-                            </li>
-                        </ul>
-
-                        <div class="mb-6 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-100 dark:border-slate-700/50">
-                            <div class="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
-                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-rocket text-slate-400"></i> Project Status (V1.0)</span>
-                                <span class="text-amber-600 dark:text-amber-400">100%</span>
+                                <div class="absolute inset-0 flex items-center justify-between p-3 opacity-0 group-hover:opacity-100 transition-opacity z-20">
+                                    <button class="prev-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-left"></i></button>
+                                    <button class="next-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-right"></i></button>
+                                </div>
                             </div>
-                            <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
-                                <div class="bg-gradient-to-r from-amber-500 to-orange-500 h-1.5 rounded-full" style="width: 100%"></div>
+                            <div class="w-full md:w-1/2 flex flex-col justify-center">
+                                <div class="flex items-center flex-wrap gap-3 mb-2">
+                                    <img src="projects-logo/azimut.webp" alt="Azimut Logo" class="w-10 h-10 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 bg-white">
+                                    <h3 class="text-3xl font-bold text-slate-800 dark:text-white">Azimut</h3>
+                                    <a href="https://azimut-app.be" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 transition ml-2"><i class="fa-solid fa-arrow-up-right-from-square text-xl"></i></a>
+                                    <a href="https://github.com/Arthvrr/Azimut" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-white transition"><i class="fa-brands fa-github text-xl"></i></a>
+                                </div>
+
+                                <div class="flex items-center flex-wrap gap-3 mb-5 font-mono text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                    <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar"></i> Jun 2026 - Present</span>
+                                    <span class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+                                    <span class="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-user-astronaut"></i> Solo Project</span>
+                                </div>
+
+                                <p class="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+                                    A web app that takes paperwork off scout leaders' hands: documents, communication with parents and role-based access, all GDPR-compliant.
+                                </p>
+                                <ul class="space-y-2.5 mb-6 text-sm text-slate-600 dark:text-slate-400">
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
+                                        <span><strong>Data Security:</strong> Engineered strict data isolation and GDPR compliance for handling sensitive personal information.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
+                                        <span><strong>Access Control:</strong> Implemented a multi-role architecture using <span class="text-slate-800 dark:text-slate-200 font-semibold">Supabase</span> for secure leader access.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
+                                        <span><strong>Automation:</strong> Features document centralization with automated purge (Smart Rollover).</span>
+                                    </li>
+                                </ul>
+
+                                <div class="mb-6 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-100 dark:border-slate-700/50">
+                                    <div class="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+                                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-rocket text-slate-400"></i> Project Status (V1.0)</span>
+                                        <span class="text-orange-600 dark:text-orange-400">100%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
+                                        <div class="bg-gradient-to-r from-orange-500 to-amber-500 h-1.5 rounded-full" style="width: 100%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-brands fa-python"></i> Python (FastAPI)</span>
+                                    <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-database"></i> Supabase</span>
+                                    <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-mobile-screen-button"></i> PWA</span>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-brands fa-js"></i> JavaScript</span>
-                            <span class="px-3 py-1 bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-file-pdf"></i> PDF Generation</span>
-                            <span class="px-3 py-1 bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-brands fa-html5"></i> HTML/CSS</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- StocksPickeur -->
-                <div id="project-stockspickeur" class="scroll-mt-24 flex flex-col md:flex-row items-center gap-12 reveal">
-                    <!-- Note: No data-project attribute so dark mode toggle ignores these images -->
-                    <div class="w-full md:w-1/2 relative rounded-2xl overflow-hidden shadow-xl aspect-video slider-container bg-slate-200 dark:bg-slate-800 group cursor-zoom-in">
-                        <img src="StocksPickeur/1.webp" alt="StocksPickeur 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100 slider-img" data-index="1">
-                        <img src="StocksPickeur/2.webp" alt="StocksPickeur 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="2">
-                        <img src="StocksPickeur/3.webp" alt="StocksPickeur 3" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="3">
-                        <img src="StocksPickeur/4.webp" alt="StocksPickeur 4" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="4">
-                        <img src="StocksPickeur/5.webp" alt="StocksPickeur 5" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="5">
-                        <div class="absolute inset-0 flex items-center justify-between p-3 opacity-0 group-hover:opacity-100 transition-opacity z-20">
-                            <button class="prev-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-left"></i></button>
-                            <button class="next-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-right"></i></button>
-                        </div>
-                    </div>
-                    <div class="w-full md:w-1/2 flex flex-col justify-center">
-                        <div class="flex items-center flex-wrap gap-3 mb-2">
-                            <img src="logos/stockspickeur.webp" alt="StocksPickeur Logo" class="w-10 h-10 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 bg-white p-1">
-                            <h3 class="text-3xl font-bold text-slate-800 dark:text-white">StocksPickeur</h3>
-                            <a href="https://stockspickeur.eu/" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 transition ml-2"><i class="fa-solid fa-arrow-up-right-from-square text-xl"></i></a>
-                            <a href="https://github.com/Arthvrr/Portfolio" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-white transition"><i class="fa-brands fa-github text-xl"></i></a>
-                        </div>
-
-                        <div class="flex items-center flex-wrap gap-3 mb-5 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                            <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar"></i> Apr 2024 - Present</span>
-                            <span class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
-                            <span class="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-user-astronaut"></i> Solo Project</span>
-                        </div>
-
-                        <p class="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
-                            A comprehensive web platform dedicated to "Quality Investing at a Reasonable Price", centralizing my investment strategy, market analyses, and interactive tools.
-                        </p>
-                        <ul class="space-y-2.5 mb-6 text-sm text-slate-600 dark:text-slate-400">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
-                                <span><strong>Financial Tools:</strong> Integrated the <span class="text-slate-800 dark:text-slate-200 font-semibold">Finnhub</span> and <span class="text-slate-800 dark:text-slate-200 font-semibold">ExchangeRate</span> APIs to power real-time stock calculators and analyses.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
-                                <span><strong>Live Portfolio:</strong> Developed a secure member area allowing subscribers to track my portfolio's performance in real-time with granular detail.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
-                                <span><strong>Education & Content:</strong> Hosted a comprehensive curriculum featuring 75+ modules, 5 hours of educational video content, and specialized articles.</span>
-                            </li>
-                        </ul>
-
-                        <div class="mb-6 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-100 dark:border-slate-700/50">
-                            <div class="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
-                                <span class="flex items-center gap-1.5"><i class="fa-solid fa-rocket text-slate-400"></i> Project Status (v2.0)</span>
-                                <span class="text-purple-600 dark:text-purple-400">75%</span>
+                        <!-- Intrinsic -->
+                        <div id="project-intrinsic" class="scroll-mt-24 flex flex-col md:flex-row items-center gap-12 reveal">
+                            <div class="w-full md:w-1/2 relative rounded-2xl overflow-hidden shadow-xl aspect-video slider-container bg-slate-200 dark:bg-slate-800 group cursor-zoom-in" data-project="Intrinsic">
+                                <img src="" loading="lazy" alt="Intrinsic App 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100 slider-img" data-index="1">
+                                <img src="" loading="lazy" alt="Intrinsic App 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="2">
+                                <img src="" loading="lazy" alt="Intrinsic App 3" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="3">
+                                <img src="" loading="lazy" alt="Intrinsic App 4" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="4">
+                                <img src="" loading="lazy" alt="Intrinsic App 5" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="5">
+                                <div class="absolute inset-0 flex items-center justify-between p-3 opacity-0 group-hover:opacity-100 transition-opacity z-20">
+                                    <button class="prev-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-left"></i></button>
+                                    <button class="next-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-right"></i></button>
+                                </div>
                             </div>
-                            <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
-                                <!-- Colored bar in purple to differentiate from other projects -->
-                                <div class="bg-gradient-to-r from-purple-500 to-pink-500 h-1.5 rounded-full" style="width: 75%"></div>
+                            <div class="w-full md:w-1/2 flex flex-col justify-center">
+                                <div class="flex items-center flex-wrap gap-3 mb-2">
+                                    <img src="projects-logo/intrinsic.webp" alt="Intrinsic Logo" class="w-10 h-10 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 bg-white">
+                                    <h3 class="text-3xl font-bold text-slate-800 dark:text-white">Intrinsic</h3>
+                                    <a href="https://intrinsic-app.eu" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 transition ml-2"><i class="fa-solid fa-arrow-up-right-from-square text-xl"></i></a>
+                                    <a href="https://github.com/Arthvrr/Intrinsic" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-white transition"><i class="fa-brands fa-github text-xl"></i></a>
+                                </div>
+
+                                <div class="flex items-center flex-wrap gap-3 mb-5 font-mono text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                    <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar"></i> Jan 2026 - Oct 2026</span>
+                                    <span class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+                                    <span class="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-user-astronaut"></i> Solo Project</span>
+                                </div>
+
+                                <p class="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+                                    A macOS app that estimates a stock's intrinsic value with DCF, reverse DCF and sensitivity heatmaps, to decide with numbers rather than gut feeling.
+                                </p>
+                                <ul class="space-y-2.5 mb-6 text-sm text-slate-600 dark:text-slate-400">
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
+                                        <span><strong>Financial Modeling:</strong> Implemented automated DCF, reverse DCF, and 7x7 sensitivity heatmaps.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
+                                        <span><strong>Performance:</strong> Utilized multithreading to handle complex data visualizations seamlessly.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
+                                        <span><strong>API Integration:</strong> Integrated <span class="text-slate-800 dark:text-slate-200 font-semibold">Finnhub</span> and <span class="text-slate-800 dark:text-slate-200 font-semibold">Google Gemini BYOK</span> for real-time data and AI summaries.</span>
+                                    </li>
+                                </ul>
+
+                                <div class="mb-6 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-100 dark:border-slate-700/50">
+                                    <div class="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+                                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-rocket text-slate-400"></i> Project Status (v3.0)</span>
+                                        <span class="text-indigo-600 dark:text-indigo-400">100%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
+                                        <div class="bg-gradient-to-r from-blue-500 to-indigo-500 h-1.5 rounded-full" style="width: 100%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-brands fa-swift"></i> SwiftUI & XCode</span>
+                                    <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-server"></i> REST APIs</span>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-brands fa-js"></i> JavaScript</span>
-                            <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-database"></i> Firebase</span>
-                            <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-server"></i> REST APIs</span>
+                        <!-- Bloc.us -->
+                        <div class="flex flex-col md:flex-row-reverse items-center gap-12 reveal">
+                            <div class="w-full md:w-1/2 relative rounded-2xl overflow-hidden shadow-xl aspect-video slider-container bg-slate-200 dark:bg-slate-800 group cursor-zoom-in" data-project="Bloc.us">
+                                <img src="" loading="lazy" alt="Bloc.us 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100 slider-img" data-index="1">
+                                <img src="" loading="lazy" alt="Bloc.us 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="2">
+                                <img src="" loading="lazy" alt="Bloc.us 3" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="3">
+                                <img src="" loading="lazy" alt="Bloc.us 4" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="4">
+                                <img src="" loading="lazy" alt="Bloc.us 5" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="5">
+                                <div class="absolute inset-0 flex items-center justify-between p-3 opacity-0 group-hover:opacity-100 transition-opacity z-20">
+                                    <button class="prev-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-left"></i></button>
+                                    <button class="next-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                            <div class="w-full md:w-1/2 flex flex-col justify-center">
+                                <div class="flex items-center flex-wrap gap-3 mb-2">
+                                    <img src="projects-logo/blocus.webp" alt="Bloc.us Logo" class="w-10 h-10 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 bg-white">
+                                    <h3 class="text-3xl font-bold text-slate-800 dark:text-white">Bloc.us</h3>
+                                    <a href="https://arthvrr.github.io/Bloc.us/" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 transition ml-2"><i class="fa-solid fa-arrow-up-right-from-square text-xl"></i></a>
+                                    <a href="https://github.com/Arthvrr/Bloc.us" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-white transition"><i class="fa-brands fa-github text-xl"></i></a>
+                                </div>
+
+                                <div class="flex items-center flex-wrap gap-3 mb-5 font-mono text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                    <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar"></i> May 2026 - July 2026</span>
+                                    <span class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+                                    <span class="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-user-astronaut"></i> Solo Project</span>
+                                </div>
+
+                                <p class="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+                                    A macOS app built for Belgian students' exam season: focus timers and progress tracking, in a deliberately distraction-free interface.
+                                </p>
+                                <ul class="space-y-2.5 mb-6 text-sm text-slate-600 dark:text-slate-400">
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
+                                        <span><strong>Productivity:</strong> Integrates focus timers and seamlessly tracks academic progress throughout the year.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
+                                        <span><strong>Native Environment:</strong> Coded in <span class="text-slate-800 dark:text-slate-200 font-semibold">Swift</span> for optimal performance on Apple Silicon.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
+                                        <span><strong>User Interface:</strong> Implemented a clean, distraction-free UI using <span class="text-slate-800 dark:text-slate-200 font-semibold">AppKit</span> frameworks.</span>
+                                    </li>
+                                </ul>
+
+                                <div class="mb-6 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-100 dark:border-slate-700/50">
+                                    <div class="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+                                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-rocket text-slate-400"></i> Project Status (V3.0)</span>
+                                        <span class="text-indigo-600 dark:text-indigo-400">100%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
+                                        <div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-1.5 rounded-full" style="width: 100%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-brands fa-swift"></i> Swift</span>
+                                    <span class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-brands fa-apple"></i> macOS Native</span>
+                                    <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-desktop"></i> AppKit</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MyTOB.be -->
+                        <div class="flex flex-col md:flex-row items-center gap-12 reveal">
+                            <div class="w-full md:w-1/2 relative rounded-2xl overflow-hidden shadow-xl aspect-video slider-container bg-slate-200 dark:bg-slate-800 group cursor-zoom-in" data-project="MyTOB">
+                                <img src="" loading="lazy" alt="MyTOB 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100 slider-img" data-index="1">
+                                <img src="" loading="lazy" alt="MyTOB 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="2">
+                                <img src="" loading="lazy" alt="MyTOB 3" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="3">
+                                <img src="" loading="lazy" alt="MyTOB 4" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="4">
+                                <img src="" loading="lazy" alt="MyTOB 5" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="5">
+                                <div class="absolute inset-0 flex items-center justify-between p-3 opacity-0 group-hover:opacity-100 transition-opacity z-20">
+                                    <button class="prev-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-left"></i></button>
+                                    <button class="next-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                            <div class="w-full md:w-1/2 flex flex-col justify-center">
+                                <div class="flex items-center flex-wrap gap-3 mb-2">
+                                    <img src="projects-logo/mytob.webp" alt="MyTOB Logo" class="w-10 h-10 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 bg-white">
+                                    <h3 class="text-3xl font-bold text-slate-800 dark:text-white">MyTOB.be</h3>
+                                    <a href="https://mytob.be" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 transition ml-2"><i class="fa-solid fa-arrow-up-right-from-square text-xl"></i></a>
+                                    <a href="https://github.com/Arthvrr/mytob.be" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-white transition"><i class="fa-brands fa-github text-xl"></i></a>
+                                </div>
+
+                                <div class="flex items-center flex-wrap gap-3 mb-5 font-mono text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                    <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar"></i> Jan 2026 - Feb 2026</span>
+                                    <span class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+                                    <span class="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-user-astronaut"></i> Solo Project</span>
+                                </div>
+
+                                <p class="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+                                    Compute and declare the Belgian stock exchange tax (TOB) in minutes: the site fills in the official form and generates the PDF right in your browser.
+                                </p>
+                                <ul class="space-y-2.5 mb-6 text-sm text-slate-600 dark:text-slate-400">
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
+                                        <span><strong>Automation:</strong> Features automatic PDF form generation to streamline complex tax declarations.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
+                                        <span><strong>Integration:</strong> Integrated QR code payment systems for seamless user experience.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
+                                        <span><strong>Client-Side Processing:</strong> Utilized the <span class="text-slate-800 dark:text-slate-200 font-semibold">jsPDF</span> library to generate documents entirely in the browser for privacy.</span>
+                                    </li>
+                                </ul>
+
+                                <div class="mb-6 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-100 dark:border-slate-700/50">
+                                    <div class="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+                                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-rocket text-slate-400"></i> Project Status (V1.0)</span>
+                                        <span class="text-amber-600 dark:text-amber-400">100%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
+                                        <div class="bg-gradient-to-r from-amber-500 to-orange-500 h-1.5 rounded-full" style="width: 100%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-brands fa-js"></i> JavaScript</span>
+                                    <span class="px-3 py-1 bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-file-pdf"></i> PDF Generation</span>
+                                    <span class="px-3 py-1 bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-brands fa-html5"></i> HTML/CSS</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- StocksPickeur -->
+                        <div id="project-stockspickeur" class="scroll-mt-24 flex flex-col md:flex-row-reverse items-center gap-12 reveal">
+                            <!-- Note: No data-project attribute so dark mode toggle ignores these images -->
+                            <div class="w-full md:w-1/2 relative rounded-2xl overflow-hidden shadow-xl aspect-video slider-container bg-slate-200 dark:bg-slate-800 group cursor-zoom-in">
+                                <img loading="lazy" src="StocksPickeur/1.webp" alt="StocksPickeur 1" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-100 slider-img" data-index="1">
+                                <img loading="lazy" src="StocksPickeur/2.webp" alt="StocksPickeur 2" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="2">
+                                <img loading="lazy" src="StocksPickeur/3.webp" alt="StocksPickeur 3" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="3">
+                                <img loading="lazy" src="StocksPickeur/4.webp" alt="StocksPickeur 4" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="4">
+                                <img loading="lazy" src="StocksPickeur/5.webp" alt="StocksPickeur 5" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 opacity-0 slider-img" data-index="5">
+                                <div class="absolute inset-0 flex items-center justify-between p-3 opacity-0 group-hover:opacity-100 transition-opacity z-20">
+                                    <button class="prev-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-left"></i></button>
+                                    <button class="next-btn w-10 h-10 flex items-center justify-center rounded-full bg-white/30 hover:bg-white/50 backdrop-blur-sm text-slate-900 transition shadow-sm focus:outline-none" onclick="event.stopPropagation()"><i class="fa-solid fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                            <div class="w-full md:w-1/2 flex flex-col justify-center">
+                                <div class="flex items-center flex-wrap gap-3 mb-2">
+                                    <img src="logos/stockspickeur.webp" alt="StocksPickeur Logo" class="w-10 h-10 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 bg-white p-1">
+                                    <h3 class="text-3xl font-bold text-slate-800 dark:text-white">StocksPickeur</h3>
+                                    <a href="https://stockspickeur.eu/" target="_blank" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 transition ml-2"><i class="fa-solid fa-arrow-up-right-from-square text-xl"></i></a>
+                                    <a href="https://github.com/Arthvrr/Portfolio" target="_blank" class="text-slate-500 hover:text-slate-800 dark:hover:text-white transition"><i class="fa-brands fa-github text-xl"></i></a>
+                                </div>
+
+                                <div class="flex items-center flex-wrap gap-3 mb-5 font-mono text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                    <span class="flex items-center gap-1.5"><i class="fa-regular fa-calendar"></i> Apr 2024 - Present</span>
+                                    <span class="w-1 h-1 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+                                    <span class="flex items-center gap-1.5 text-indigo-600 dark:text-indigo-400"><i class="fa-solid fa-user-astronaut"></i> Solo Project</span>
+                                </div>
+
+                                <p class="text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">
+                                    My investing website dedicated to “Quality Investing at a Reasonable Price”: my strategy, my analyses, a live-tracked portfolio and a course of 75+ modules.
+                                </p>
+                                <ul class="space-y-2.5 mb-6 text-sm text-slate-600 dark:text-slate-400">
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
+                                        <span><strong>Financial Tools:</strong> Integrated the <span class="text-slate-800 dark:text-slate-200 font-semibold">Finnhub</span> and <span class="text-slate-800 dark:text-slate-200 font-semibold">ExchangeRate</span> APIs to power real-time stock calculators and analyses.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
+                                        <span><strong>Live Portfolio:</strong> Developed a secure member area allowing subscribers to track my portfolio's performance in real-time with granular detail.</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i> 
+                                        <span><strong>Education & Content:</strong> Hosted a comprehensive curriculum featuring 75+ modules, 5 hours of educational video content, and specialized articles.</span>
+                                    </li>
+                                </ul>
+
+                                <div class="mb-6 bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-100 dark:border-slate-700/50">
+                                    <div class="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+                                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-rocket text-slate-400"></i> Project Status (v2.0)</span>
+                                        <span class="text-purple-600 dark:text-purple-400">75%</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-1.5">
+                                        <!-- Colored bar in purple to differentiate from other projects -->
+                                        <div class="bg-gradient-to-r from-purple-500 to-pink-500 h-1.5 rounded-full" style="width: 75%"></div>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-brands fa-js"></i> JavaScript</span>
+                                    <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-database"></i> Firebase</span>
+                                    <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-server"></i> REST APIs</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </details>
 
                 <!-- ACADEMIC PROJECTS (collapsible section) -->
-                <details id="academic-projects" class="group reveal scroll-mt-24 bg-slate-50 dark:bg-slate-800/60 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
+                <details id="academic-projects" class="group reveal !mt-6 scroll-mt-24 bg-slate-50 dark:bg-slate-800/60 rounded-3xl border border-slate-200/80 dark:border-slate-700/80 shadow-sm">
                     <summary class="flex items-center justify-between gap-3 p-5 md:p-8 cursor-pointer list-none [&::-webkit-details-marker]:hidden rounded-3xl hover:bg-slate-100/70 dark:hover:bg-slate-800 transition">
                         <div class="flex items-center gap-4">
                             <div class="w-12 h-12 rounded-2xl bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-graduation-cap"></i></div>
@@ -940,7 +998,7 @@
                                 </div>
                                 <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-3">Software engineering team project built from a real specification provided by <strong>Odoo</strong>: a carpooling application integrated into the ERP, designed for a company's employees.</p>
                                 <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">We delivered two complete Odoo modules: a matching algorithm that ranks the best rides for each request, automatic computation of the CO₂ saved based on the vehicle and the passengers' usual commute, an interactive dashboard with a leaderboard to engage teams, and a Leaflet-based map view. Everything is covered by unit tests.</p>
-                                <div class="flex flex-wrap gap-2 mb-5"><span class="px-2.5 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-brands fa-python"></i> Python</span><span class="px-2.5 py-1 bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-brands fa-js"></i> JavaScript (OWL)</span><span class="px-2.5 py-1 bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-cubes"></i> Odoo</span><span class="px-2.5 py-1 bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-database"></i> PostgreSQL</span></div>
+                                <div class="flex flex-wrap gap-2 mb-5"><span class="px-2.5 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-brands fa-python"></i> Python</span><span class="px-2.5 py-1 bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-brands fa-js"></i> JavaScript (OWL)</span><span class="px-2.5 py-1 bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-cubes"></i> Odoo</span><span class="px-2.5 py-1 bg-sky-100 dark:bg-sky-900/50 text-sky-700 dark:text-sky-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-database"></i> PostgreSQL</span></div>
                                 <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-4 border-t border-slate-100 dark:border-slate-800">
                                     <a href="https://github.com/Arthvrr/LINFO2255-Project" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition"><i class="fa-brands fa-github"></i> View code</a>
                                 </div>
@@ -959,7 +1017,7 @@
                                 </div>
                                 <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-3">My work this summer: bringing <strong>Mozart 2</strong> back to life, the multi-paradigm programming system used in the <strong>LINFO1104</strong> and <strong>LINFO1131</strong> courses, which no longer ran on recent versions of macOS.</p>
                                 <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">I ported this legacy codebase (its first commits date back to 1996) from Intel x86_64 to Apple Silicon ARM64: modernised the CMake build, moved to C++14, updated the Boost.Asio calls, adjusted the Java/Scala toolchain of the bootstrap compiler, and set up a GitHub Actions pipeline that builds the .dmg installer. I then wrote a suite of robustness tests in Oz (threads, garbage collector, distributed networking, ARM-specific memory ordering) to validate the port.</p>
-                                <div class="flex flex-wrap gap-2 mb-5"><span class="px-2.5 py-1 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-microchip"></i> C++</span><span class="px-2.5 py-1 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-code"></i> Oz</span><span class="px-2.5 py-1 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-gears"></i> CMake</span><span class="px-2.5 py-1 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-brands fa-github"></i> GitHub Actions</span></div>
+                                <div class="flex flex-wrap gap-2 mb-5"><span class="px-2.5 py-1 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-microchip"></i> C++</span><span class="px-2.5 py-1 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-code"></i> Oz</span><span class="px-2.5 py-1 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-gears"></i> CMake</span><span class="px-2.5 py-1 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-brands fa-github"></i> GitHub Actions</span></div>
                                 <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-4 border-t border-slate-100 dark:border-slate-800">
                                     <a href="https://github.com/Arthvrr/mozart2" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition"><i class="fa-brands fa-github"></i> View code</a>
                                     <a href="#recommendations" class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition"><i class="fa-solid fa-quote-left"></i> Read the recommendation</a>
@@ -979,7 +1037,7 @@
                                 </div>
                                 <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-3">A <strong>complete, working compiler</strong>, written from scratch in Java, for an imperative language defined by the course. Compiled programs run directly on the Java Virtual Machine.</p>
                                 <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">It covers the full pipeline of a real compiler: lexer, recursive-descent parser building a strongly typed AST, semantic analysis with a symbol table, type checking and static warnings, then JVM bytecode generation with the ASM library. We also extended the language (ternary operator, string concatenation, polymorphic print, small math library). Around 6,800 lines of Java, tested with JUnit.</p>
-                                <div class="flex flex-wrap gap-2 mb-5"><span class="px-2.5 py-1 bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-brands fa-java"></i> Java</span><span class="px-2.5 py-1 bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-microchip"></i> JVM bytecode (ASM)</span><span class="px-2.5 py-1 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-vial"></i> JUnit</span></div>
+                                <div class="flex flex-wrap gap-2 mb-5"><span class="px-2.5 py-1 bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-brands fa-java"></i> Java</span><span class="px-2.5 py-1 bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-microchip"></i> JVM bytecode (ASM)</span><span class="px-2.5 py-1 bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-vial"></i> JUnit</span></div>
                                 <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-4 border-t border-slate-100 dark:border-slate-800">
                                     <a href="https://github.com/Arthvrr/LINFO2132-Project" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition"><i class="fa-brands fa-github"></i> View code</a>
                                 </div>
@@ -998,7 +1056,7 @@
                                 </div>
                                 <p class="text-slate-700 dark:text-slate-300 leading-relaxed mb-3">An interpretability project built around one question: <strong>do a Transformer's attention weights point to the same words as input attribution methods</strong>?</p>
                                 <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-5">On DistilBERT fine-tuned for movie review sentiment (SST-2), we compare head-averaged attention, attention rollout and Integrated Gradients. To find out what really matters, we perturb tokens and ablate targeted attention heads, then measure the effect on the prediction. The visualisations track attention layer by layer and head by head, for example on the sentence “The acting is terrible but the scenario is brilliant”.</p>
-                                <div class="flex flex-wrap gap-2 mb-5"><span class="px-2.5 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-brands fa-python"></i> Python</span><span class="px-2.5 py-1 bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-fire"></i> PyTorch</span><span class="px-2.5 py-1 bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-robot"></i> Transformers</span><span class="px-2.5 py-1 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-magnifying-glass-chart"></i> Captum</span></div>
+                                <div class="flex flex-wrap gap-2 mb-5"><span class="px-2.5 py-1 bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-brands fa-python"></i> Python</span><span class="px-2.5 py-1 bg-orange-100 dark:bg-orange-900/50 text-orange-700 dark:text-orange-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-fire"></i> PyTorch</span><span class="px-2.5 py-1 bg-amber-100 dark:bg-amber-900/50 text-amber-700 dark:text-amber-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-robot"></i> Transformers</span><span class="px-2.5 py-1 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 rounded-md font-mono text-[11px] font-medium flex items-center gap-1.5"><i class="fa-solid fa-magnifying-glass-chart"></i> Captum</span></div>
                                 <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-4 border-t border-slate-100 dark:border-slate-800">
                                     <a href="https://github.com/Arthvrr/Explanaible-AI-Project" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 transition"><i class="fa-brands fa-github"></i> View code</a>
                                 </div>
@@ -1025,12 +1083,12 @@
                                 </div>
                             </div>
                             <div class="flex items-center gap-1.5 bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-700 self-start sm:self-auto flex-wrap">
-                                <button data-gh-year="last" class="gh-year-btn px-3 py-1 rounded-lg text-xs font-semibold bg-blue-600 text-white transition">Last Year</button>
-                                <button data-gh-year="2026" class="gh-year-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">2026</button>
-                                <button data-gh-year="2025" class="gh-year-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">2025</button>
-                                <button data-gh-year="2024" class="gh-year-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">2024</button>
-                                <button data-gh-year="2023" class="gh-year-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">2023</button>
-                                <button data-gh-year="2022" class="gh-year-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">2022</button>
+                                <button data-gh-year="last" class="gh-year-btn px-3 py-1 rounded-md font-mono text-[11px] font-medium bg-blue-600 text-white transition">Last Year</button>
+                                <button data-gh-year="2026" class="gh-year-btn px-3 py-1 rounded-md font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">2026</button>
+                                <button data-gh-year="2025" class="gh-year-btn px-3 py-1 rounded-md font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">2025</button>
+                                <button data-gh-year="2024" class="gh-year-btn px-3 py-1 rounded-md font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">2024</button>
+                                <button data-gh-year="2023" class="gh-year-btn px-3 py-1 rounded-md font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">2023</button>
+                                <button data-gh-year="2022" class="gh-year-btn px-3 py-1 rounded-md font-mono text-[11px] font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">2022</button>
                             </div>
                         </div>
 
@@ -1093,7 +1151,8 @@
     <!-- EDUCATION SECTION -->
     <section id="education" class="py-24 bg-white dark:bg-slate-900 transition-colors duration-300 border-t border-slate-100 dark:border-slate-800">
         <div class="max-w-4xl mx-auto px-4 reveal">
-            <h2 class="text-3xl font-bold mb-12 text-center text-slate-800 dark:text-white">Education</h2>
+            <p class="font-mono text-xs tracking-widest text-blue-600 dark:text-blue-400 mb-3 text-center ">~/education</p>
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-center text-slate-800 dark:text-white">Education</h2>
             <div class="space-y-12 border-l-2 border-indigo-200 dark:border-indigo-900 pl-6 ml-4">
                 
                 <!-- Università degli Studi di Padova -->
@@ -1175,7 +1234,8 @@
     <!-- EXPERIENCE SECTION -->
     <section id="experience" class="py-24 bg-slate-50 dark:bg-slate-800/30 transition-colors duration-300 border-t border-slate-100 dark:border-slate-800">
         <div class="max-w-4xl mx-auto px-4 reveal">
-            <h2 class="text-3xl font-bold mb-12 text-center text-slate-800 dark:text-white">Experience</h2>
+            <p class="font-mono text-xs tracking-widest text-blue-600 dark:text-blue-400 mb-3 text-center ">~/experience</p>
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-center text-slate-800 dark:text-white">Experience</h2>
             <div class="space-y-10 border-l-2 border-blue-200 dark:border-blue-900 pl-6 ml-4">
                 
                 <!-- BNP Paribas Fortis -->
@@ -1270,7 +1330,8 @@
     <!-- VOLUNTEERING SECTION -->
     <section id="volunteering" class="py-24 bg-white dark:bg-slate-900 transition-colors duration-300 border-t border-slate-100 dark:border-slate-800">
         <div class="max-w-4xl mx-auto px-4 reveal">
-            <h2 class="text-3xl font-bold mb-12 text-center text-slate-800 dark:text-white">Volunteering & Leadership</h2>
+            <p class="font-mono text-xs tracking-widest text-blue-600 dark:text-blue-400 mb-3 text-center ">~/volunteering</p>
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-center text-slate-800 dark:text-white">Volunteering & Leadership</h2>
             <div class="space-y-8 border-l-2 border-orange-200 dark:border-orange-900 pl-6 ml-4">
                 
                 <!-- Chef Scout -->
@@ -1314,9 +1375,39 @@
     <!-- CERTIFICATIONS SECTION -->
     <section id="certifications" class="py-24 bg-slate-50 dark:bg-slate-800/30 transition-colors duration-300 border-t border-slate-100 dark:border-slate-800">
         <div class="max-w-6xl mx-auto px-4 reveal">
-            <h2 class="text-3xl font-bold mb-12 text-center text-slate-800 dark:text-white">Certifications</h2>
+            <p class="font-mono text-xs tracking-widest text-blue-600 dark:text-blue-400 mb-3 text-center ">~/certifications</p>
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-center text-slate-800 dark:text-white">Certifications</h2>
             
             <div class="grid grid-cols-1 gap-8">
+                <!-- Formation Udemy AI Engineer (en cours) -->
+                <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-100 dark:border-slate-700 flex flex-col md:flex-row gap-8 items-start relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500 to-blue-500"></div>
+                    <div class="shrink-0 flex flex-col items-center gap-4 w-full md:w-auto">
+                        <img src="logos/udemy.webp" alt="Udemy logo" loading="lazy" class="w-24 h-24 rounded-2xl object-contain bg-white p-3 border border-slate-100 dark:border-slate-700">
+                    </div>
+                    <div class="flex-1 w-full">
+                        <div class="flex flex-col sm:flex-row sm:justify-between items-start gap-2 sm:gap-4 mb-4">
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-800 dark:text-white leading-tight">AI Engineer Core Track: LLM Engineering, RAG, QLoRA, Agents</h3>
+                                <p class="text-lg text-purple-600 dark:text-purple-400 font-semibold mt-1">Udemy</p>
+                            </div>
+                            <span class="shrink-0 font-mono text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-700/50 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 flex items-center gap-1.5">
+                                <i class="fa-solid fa-hourglass-half"></i> In progress
+                            </span>
+                        </div>
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">Hands-on course on building LLM applications end to end: choosing and comparing models, RAG, efficient fine-tuning with QLoRA and agent systems. I'm taking it alongside my Master's to go further in AI Engineering.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-slate-100 dark:bg-slate-700/50 text-slate-700 dark:text-slate-300 rounded-md font-mono text-[11px] font-medium">LLM Engineering</span>
+                            <span class="px-3 py-1 bg-slate-100 dark:bg-slate-700/50 text-slate-700 dark:text-slate-300 rounded-md font-mono text-[11px] font-medium">RAG</span>
+                            <span class="px-3 py-1 bg-slate-100 dark:bg-slate-700/50 text-slate-700 dark:text-slate-300 rounded-md font-mono text-[11px] font-medium">QLoRA</span>
+                            <span class="px-3 py-1 bg-slate-100 dark:bg-slate-700/50 text-slate-700 dark:text-slate-300 rounded-md font-mono text-[11px] font-medium">Agents</span>
+                        </div>
+                        <a href="https://www.udemy.com/course/llm-engineering-master-ai-and-large-language-models/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-semibold rounded-xl transition-colors border border-slate-200 dark:border-slate-600">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> View the course
+                        </a>
+                    </div>
+                </div>
+
                 <!-- Certification Alison ISO 20022 -->
                 <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col md:flex-row gap-8 items-start hover:shadow-md transition-shadow relative overflow-hidden">
                     
@@ -1343,12 +1434,12 @@
                                 <h3 class="text-2xl font-bold text-slate-800 dark:text-white leading-tight">ISO 20022 Essentials - Building a Robust Foundation</h3>
                                 <p class="text-lg text-indigo-600 dark:text-indigo-400 font-semibold mt-1">Alison</p>
                             </div>
-                            <span class="shrink-0 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-700/50 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 flex items-center gap-1.5">
+                            <span class="shrink-0 font-mono text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-700/50 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-600 flex items-center gap-1.5">
                                 <i class="fa-regular fa-calendar-check"></i> 3 Nov 2026
                             </span>
                         </div>
                         
-                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6 text-justify">
+                        <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
                             Assessment of core competencies relating to the ISO 20022 international standard for financial messaging. In-depth understanding of message structure (XML/ASN.1), financial data modelling and the strategic impact of migration on global payment infrastructures.
                         </p>
                         
@@ -1370,7 +1461,8 @@
     <!-- RECOMMENDATIONS SECTION -->
     <section id="recommendations" class="py-24 bg-white dark:bg-slate-900 transition-colors duration-300 border-t border-slate-100 dark:border-slate-800">
         <div class="max-w-6xl mx-auto px-4 reveal">
-            <h2 class="text-3xl font-bold mb-12 text-center text-slate-800 dark:text-white">Recommendations</h2>
+            <p class="font-mono text-xs tracking-widest text-blue-600 dark:text-blue-400 mb-3 text-center ">~/recommendations</p>
+            <h2 class="text-3xl md:text-4xl font-semibold tracking-tight mb-12 text-center text-slate-800 dark:text-white">Recommendations</h2>
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
 
@@ -1415,7 +1507,7 @@
     </section>
 
     <footer class="bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-400 py-12 text-center transition-colors duration-300 border-t border-slate-200 dark:border-slate-800">
-        <p>© 2026 Arthur Louette. All rights reserved.</p>
+        <p class="font-mono text-xs tracking-wide">© 2026 Arthur Louette · designed and built by hand · <span class="text-slate-400 dark:text-slate-500">⌘K to open the terminal</span></p>
     </footer>
 
     <!-- INTERACTIVE TERMINAL MODAL (EASTER EGG) -->
@@ -1574,7 +1666,7 @@
                     setTimeout(() => {
                         closeTerminal();
                         const el = document.querySelector(targetSelector);
-                        if (el && el.tagName === 'DETAILS') el.open = true;
+                        if (el) openDetailsFor(targetSelector);
                         if (el) el.scrollIntoView({ behavior: 'smooth' });
                     }, 350);
                 } else {
@@ -1990,6 +2082,26 @@
                     terminalInput.focus();
                 });
             });
+
+
+            // --- Ouvre l'accordéon qui contient la cible d'un lien interne ---
+            const openDetailsFor = (selector) => {
+                let el = null;
+                try { el = document.querySelector(selector); } catch (err) { return; }
+                if (!el) return;
+                if (el.tagName === 'DETAILS') el.open = true;
+                let d = el.parentElement && el.parentElement.closest('details');
+                while (d) { d.open = true; d = d.parentElement && d.parentElement.closest('details'); }
+            };
+            document.addEventListener('click', (e) => {
+                const a = e.target.closest('a[href^="#"]');
+                if (a && a.getAttribute('href').length > 1) openDetailsFor(a.getAttribute('href'));
+            }, true);
+            if (location.hash.length > 1) {
+                openDetailsFor(location.hash);
+                const target = document.querySelector(location.hash);
+                if (target) setTimeout(() => target.scrollIntoView(), 50);
+            }
 
             // --- 2. GitHub Contributions Graph (jogruber API v4) ---
             const ghGrid = document.getElementById('gh-grid');
