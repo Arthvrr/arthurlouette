@@ -8,6 +8,13 @@
     <!-- Standard Meta Descriptions -->
     <meta name="description" content="Portfolio of Arthur Louette, AI & Software Engineer. Discover my projects, macOS apps, FinTech tools, and background.">
     <meta name="author" content="Arthur Louette">
+    <!-- Icônes / PWA -->
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-title" content="Arthur Louette">
 
     <!-- Open Graph / LinkedIn / Facebook -->
     <meta property="og:type" content="website">
@@ -2029,7 +2036,7 @@
 
             // --- Snake (easter egg) + helpers du terminal ---
             const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-            const openTargets = ['sentinel', 'bluechip', 'myrag', 'azimut', 'intrinsic', 'blocus', 'mytob', 'stockspickeur'];
+            const openTargets = ['sentinel', 'bluechip', 'myrag', 'azimut', 'effluences', 'intrinsic', 'blocus', 'mytob', 'stockspickeur'];
             let snakeGame = null;
 
             const stopSnake = (reason) => {
@@ -2246,10 +2253,10 @@
                 } else if (lower === 'cat skills.txt' || lower === 'skills') {
                     appendTerminalLine(`
                         <div class="space-y-1 text-xs bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl border border-slate-200 dark:border-slate-700/60">
-                            <div><span class="text-blue-600 dark:text-blue-400 font-bold">[Languages]</span> Swift, Python, C, C++, Java, JavaScript, SQL, Bash</div>
-                            <div><span class="text-purple-600 dark:text-purple-400 font-bold">[AI & Data]</span> PyTorch, Hugging Face, LoRA, LangChain, Ollama, ChromaDB, scikit-learn, XAI, Model Calibration</div>
-                            <div><span class="text-amber-600 dark:text-amber-400 font-bold">[Web & Mobile]</span> FastAPI, Flask, Flutter, Supabase, Firebase, Tailwind CSS, Leaflet, PWA, REST APIs</div>
-                            <div><span class="text-emerald-600 dark:text-emerald-400 font-bold">[Systems]</span> macOS Native (SwiftUI/SwiftData), ARM64 Porting, CMake, LLVM, Git</div>
+                            <div><span class="text-blue-600 dark:text-blue-400 font-bold">[Programming]</span> Python, Swift, Java, C / C++, JavaScript, Dart, SQL, Bash</div>
+                            <div><span class="text-purple-600 dark:text-purple-400 font-bold">[AI & Data]</span> PyTorch, Hugging Face, LoRA / PEFT, LLMs & RAG, LangChain, Ollama, ChromaDB, scikit-learn, pandas, NumPy, Captum (XAI), MediaPipe / YOLO</div>
+                            <div><span class="text-amber-600 dark:text-amber-400 font-bold">[Web & Mobile]</span> FastAPI, Flask, SwiftUI / SwiftData, Flutter, Tailwind CSS, Leaflet, PWA, REST APIs</div>
+                            <div><span class="text-emerald-600 dark:text-emerald-400 font-bold">[Infra & Tools]</span> Git, GitHub Actions, Docker, PostgreSQL, Supabase, Firebase, CMake / LLVM</div>
                         </div>
                     `);
                 } else if (lower === 'projects') {
@@ -2331,6 +2338,7 @@
                         'bluechip': 'https://arthvrr.github.io/BlueChip/',
                         'myrag': 'https://github.com/Arthvrr/MyRAG',
                         'azimut': 'https://azimut-app.be',
+                        'effluences': 'https://arthvrr.github.io/Effluences/',
                         'intrinsic': 'https://intrinsic-app.eu',
                         'blocus': 'https://arthvrr.github.io/Bloc.us/',
                         'bloc.us': 'https://arthvrr.github.io/Bloc.us/',
@@ -2342,7 +2350,7 @@
                         appendTerminalLine(`<span class="text-emerald-500">Opening ${p} in a new tab...</span>`);
                         window.open(projLinks[p], '_blank');
                     } else {
-                        appendTerminalLine(`<span class="text-rose-500">Usage: open &lt;project&gt; (sentinel, bluechip, myrag, azimut, intrinsic, blocus, mytob, stockspickeur)</span>`);
+                        appendTerminalLine(`<span class="text-rose-500">Usage: open &lt;project&gt; (sentinel, bluechip, myrag, azimut, effluences, intrinsic, blocus, mytob, stockspickeur)</span>`);
                     }
                 } else if (lower === 'verify' || lower === 'cert' || lower === 'iso') {
                     appendTerminalLine(`<span class="text-emerald-500">Opening ISO 20022 Certificate...</span>`);
